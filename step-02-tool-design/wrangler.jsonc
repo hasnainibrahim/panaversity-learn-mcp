@@ -1,0 +1,16 @@
+{
+	// The Worker's name on Cloudflare. Each step deploys separately, so earlier steps stay live for grading.
+	"name": "learn-mcp-step-02",
+	"main": "src/index.ts",
+	// Today's date in UTC. No nodejs_compat flag: Node.js compatibility is on by default from 2026-08-04.
+	"compatibility_date": "2026-12-10",
+	"observability": {
+		"enabled": true
+	},
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			"id": "081a5c2cd6404e86b6c852ec3913c121"
+		}
+	]
+}
