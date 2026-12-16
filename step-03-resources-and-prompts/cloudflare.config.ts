@@ -13,9 +13,9 @@ export default defineConfig({
 			enabled: true,
 		},
 		env: {
-			// TODO: still Step 02's KV namespace. Replace with learn-mcp-step-03-notes before any deploy.
+			// Step 03's own KV namespace, learn-mcp-step-03-notes, so Step 02's notes stay untouched.
 			NOTES: bindings.kv({
-				id: "081a5c2cd6404e86b6c852ec3913c121",
+				id: "ceeed1b0ba3741b185c5a08e8354df41",
 			}),
 		},
 	},

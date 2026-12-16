@@ -57,11 +57,13 @@ export async function getNote(kv: KVNamespace, id: string): Promise<Note | null>
   return parsed.success ? parsed.data : null;
 }
 
+// limit: how many notes per page. list_notes uses the default 20; the resource list asks for more.
 export async function listNotes(
   kv: KVNamespace,
   cursor?: string,
+  limit: number = PAGE_SIZE,
 ): Promise<{ notes: NoteSummary[]; nextCursor: string | null }> {
-  const page = await kv.list<NoteSummary>({ prefix: KEY_PREFIX, limit: PAGE_SIZE, cursor });
+  const page = await kv.list<NoteSummary>({ prefix: KEY_PREFIX, limit, cursor });
   // Keep only summaries that pass the schema check; skip anything malformed.
   const notes = page.keys.flatMap((key) => {
     const parsed = noteSummarySchema.safeParse(key.metadata);
