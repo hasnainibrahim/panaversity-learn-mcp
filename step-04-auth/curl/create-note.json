@@ -1,0 +1,14 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": { "name": "curl-demo", "version": "1.0.0" },
+      "io.modelcontextprotocol/clientCapabilities": {}
+    },
+    "name": "create_note",
+    "arguments": { "customer": "Karachi Foods", "kind": "call", "text": "Ali wants a price list on Friday." }
+  }
+}

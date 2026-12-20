@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "es2024",
+    "lib": ["es2024"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "skipLibCheck": true
+  },
+  // .cloudflare/types is written by `cf workers types` (the Env type with the NOTES binding).
+  "include": ["src/**/*.ts", ".cloudflare/types"]
+}
