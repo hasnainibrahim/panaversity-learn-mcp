@@ -1,0 +1,6 @@
+# Copy this file to .dev.vars (git ignores .dev.vars) and put a real value in it.
+# Only used by `npm run dev` on your computer. The deployed Worker gets its secret from
+# `cf workers secrets update BETTER_AUTH_SECRET` instead.
+
+# A long random string. Make one with:  node -e "console.log(crypto.randomUUID()+crypto.randomUUID())"
+BETTER_AUTH_SECRET=replace-me-with-a-long-random-string

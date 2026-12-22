@@ -11,14 +11,16 @@ export type ToolResult = {
 
 let nextId = 1;
 
-export async function callTool(name: string, args: Record<string, unknown>): Promise<ToolResult> {
-  const json = await rpc("tools/call", { name, arguments: args });
+// Every call now carries a token, like Claude and ChatGPT send after sign-in (see test/auth.ts).
+export async function callTool(token: string, name: string, args: Record<string, unknown>): Promise<ToolResult> {
+  const json = await rpc(token, "tools/call", { name, arguments: args });
   return json.result as ToolResult;
 }
 
 // Sends any MCP request (resources/list, prompts/get, ...) and returns the whole JSON-RPC reply,
 // so a test can check either its "result" or its "error".
 export async function rpc(
+  token: string,
   method: string,
   params: Record<string, unknown>,
 ): Promise<{ result?: any; error?: { code: number; message: string } }> {
@@ -34,6 +36,7 @@ export async function rpc(
       host: "localhost",
       "content-type": "application/json",
       accept: "application/json, text/event-stream",
+      authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method, params }),
   });
