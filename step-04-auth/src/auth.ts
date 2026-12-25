@@ -106,6 +106,12 @@ export function createAuth(config: AuthConfig) {
         // in favour of CIMD, but still allows it, so older clients can connect.
         allowDynamicClientRegistration: true,
         allowUnauthenticatedClientRegistration: true,
+        // Better Auth refuses plain-http return addresses for web apps. We make one exception, and only
+        // while this server itself runs on your PC: the MCP Inspector at http://localhost:6274 (or 127.0.0.1:6274), so you
+        // can test sign-in locally. The deployed server's baseURL is https, so this is always false there.
+        allowInsecureRedirectUri: (url) =>
+          config.baseURL.startsWith("http://localhost") &&
+          (url.origin === "http://localhost:6274" || url.origin === "http://127.0.0.1:6274"),
       }),
 
       // Client ID Metadata Documents: the preferred way. Claude and ChatGPT both use it.
