@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => ({
 		env: {
 			// Step 04's own KV namespace, learn-mcp-step-04-notes, so Step 03's notes stay untouched.
 			NOTES: bindings.kv({
-				id: "d1985a2c5793c8f28d4a7acd38d3b9cd",
+				id: "9ce9b42225b340ddb967b3df22acc079",
 			}),
 			// Step 04's sign-in database, learn-mcp-step-04-auth. Better Auth keeps users,
 			// sessions, companies and connected apps here. D1 holds auth data only.
