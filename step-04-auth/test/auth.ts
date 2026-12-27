@@ -17,7 +17,7 @@ function worker() {
 }
 
 // Sends a request to our Worker, like a browser would. `cookie` carries the sign-in session.
-async function send(path: string, init: RequestInit = {}, cookie?: string): Promise<Response> {
+export async function send(path: string, init: RequestInit = {}, cookie?: string): Promise<Response> {
   const headers = new Headers(init.headers);
   headers.set("host", "localhost");
   headers.set("origin", BASE);
@@ -38,7 +38,8 @@ async function pkce() {
   return { verifier, challenge };
 }
 
-export type SignedIn = { token: string; userId: string; email: string };
+// consentUrl and cookie are kept so the security tests can look at the consent step itself.
+export type SignedIn = { token: string; userId: string; email: string; consentUrl: URL; cookie: string };
 
 export async function signUpAndConnect(name: string): Promise<SignedIn> {
   const email = `${name.toLowerCase()}-${crypto.randomUUID().slice(0, 8)}@example.com`;
@@ -106,5 +107,5 @@ export async function signUpAndConnect(name: string): Promise<SignedIn> {
 
   // The token's middle part is readable JSON: its "sub" is the user's id.
   const payload = JSON.parse(atob(access_token.split(".")[1]!.replace(/-/g, "+").replace(/_/g, "/"))) as { sub: string };
-  return { token: access_token, userId: payload.sub, email };
+  return { token: access_token, userId: payload.sub, email, consentUrl, cookie };
 }

@@ -79,15 +79,34 @@ export function consentPage(): Response {
   return page(
     "Allow access?",
     `<h1>Allow access to your notes?</h1>
-     <p>This app wants to use your Stockroom notes on your behalf:</p>
-     <p><code id="client"></code></p>
+     <p>An app wants to use your Stockroom notes on your behalf.</p>
+     <p>App name (chosen by the app itself, so it could be anything): <strong id="name">loading...</strong></p>
+     <p>After you click Allow, you will be sent to: <strong id="destination"></strong></p>
+     <p class="muted">Only click Allow if you started connecting this app yourself, and that address belongs to it
+       (for example claude.ai or chatgpt.com). App id: <code id="client"></code></p>
      <p class="muted">Permissions asked for: <span id="scopes"></span></p>
      <button id="allow">Allow</button> <button id="deny">Deny</button>`,
     `
-     // textContent, never innerHTML: the app's id comes from the address bar, so it is untrusted text.
+     // textContent, never innerHTML: everything here comes from the address bar or from the app's own
+     // registration, so it is untrusted text.
      const params = new URLSearchParams(location.search);
-     document.getElementById("client").textContent = params.get("client_id") || "an unknown app";
+     const clientId = params.get("client_id") || "";
+     document.getElementById("client").textContent = clientId || "an unknown app";
      document.getElementById("scopes").textContent = params.get("scope") || "(none)";
+
+     // The address the one-time code goes to. Better Auth already checked it against the app's
+     // registered addresses, and this page's query is signed, so it can't be swapped. Showing it is
+     // what stops a fake "Claude" from tricking you: its address would not be claude.ai.
+     let destination = "an unknown address";
+     try { destination = new URL(params.get("redirect_uri") || "").host || destination; } catch {}
+     document.getElementById("destination").textContent = destination;
+
+     // The app's name, from its registration (you are signed in, so Better Auth will tell us).
+     fetch("/api/auth/oauth2/public-client?client_id=" + encodeURIComponent(clientId), { credentials: "same-origin" })
+       .then((r) => (r.ok ? r.json() : {}))
+       .then((c) => { document.getElementById("name").textContent = c.client_name || "(no name given)"; })
+       .catch(() => { document.getElementById("name").textContent = "(could not load)"; });
+
      document.getElementById("allow").addEventListener("click", () => send("/api/auth/oauth2/consent", { accept: true }));
      document.getElementById("deny").addEventListener("click", () => send("/api/auth/oauth2/consent", { accept: false }));
     `,
